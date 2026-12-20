@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Betframe | Football Predictions</title>
+<style>
+:root{--bg:#07111f;--panel:#0d1c2e;--panel2:#10243a;--green:#00e65b;--text:#f4f7fb;--muted:#9bb0c6;--line:#20354b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 5%;border-bottom:1px solid var(--line);background:#081426;position:sticky;top:0;z-index:3}
+.brand{font-size:30px;font-weight:900;font-style:italic}.brand span{color:var(--green)}.tagline{font-size:12px;color:var(--muted);margin-top:3px}
+nav{display:flex;gap:18px;align-items:center}nav a{color:#dce7f2;text-decoration:none;font-weight:700;font-size:14px}nav a:hover{color:var(--green)}
+.btn{background:var(--green);color:#03120a;border:0;padding:11px 16px;border-radius:9px;font-weight:800;cursor:pointer}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:20px;padding:22px 5%}
+aside,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+aside{padding:18px;height:max-content}aside h3{margin:5px 0 14px}aside a{display:block;padding:12px;border-radius:8px;color:#dbe6f2;text-decoration:none;margin:4px 0}aside a.active,aside a:hover{background:#073d27;color:var(--green)}
+.hero{background:linear-gradient(110deg,#07111f 5%,#0b2940 65%,#07522d);border:1px solid #21445a;border-radius:16px;padding:35px;min-height:210px;margin-bottom:20px}
+.hero h1{font-size:clamp(30px,5vw,55px);margin:0 0 10px;font-style:italic}.hero h1 span{color:var(--green)}.hero p{color:#c4d5e5;max-width:560px;line-height:1.6}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.pill{font-size:12px;color:#cfe5d8;background:#0b2b21;border:1px solid #145a38;padding:7px 10px;border-radius:20px}
+.content-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:16px}
+.panel h2{font-size:18px;margin:0;padding:16px;border-bottom:1px solid var(--line)}.filters{display:flex;gap:8px;padding:12px;flex-wrap:wrap}
+input,select{background:#071421;color:white;border:1px solid var(--line);padding:10px;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:700;background:#0a1727}td strong{color:var(--green)}
+.tip{padding:14px;border-bottom:1px solid var(--line);line-height:1.5}.tip:last-child{border:0}.tip small{color:var(--muted);display:block}.tip b{color:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.stat{padding:17px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.stat strong{font-size:22px;color:var(--green);display:block;margin-bottom:5px}.stat span{font-size:12px;color:var(--muted)}
+.notice{margin-top:16px;padding:12px 14px;border:1px solid #4b4b25;background:#242313;color:#e5e2b8;border-radius:10px;font-size:12px;line-height:1.5}
+footer{text-align:center;color:var(--muted);padding:24px;font-size:12px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{display:none}.content-grid{grid-template-columns:1fr}nav a{display:none}header{padding:14px 4%}.hero{padding:24px}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){table{font-size:11px}th,td{padding:9px 5px}.hero h1{font-size:32px}.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="brand">Bet<span>frame</span></div><div class="tagline">Football insights • Fixtures • Predictions</div></div>
+  <nav><a href="#fixtures">Fixtures</a><a href="#predictions">Predictions</a><a href="#results">Results</a><a href="#account">Create Account</a><button class="btn" onclick="document.getElementById('account').scrollIntoView({behavior:'smooth'})">Get Started</button></nav>
+</header>
+<div class="layout">
+<aside>
+  <h3>Main Menu</h3>
+  <a class="active" href="#">⌂ Home</a><a href="#fixtures">⚽ Match Fixtures</a><a href="#predictions">▥ Predictions</a><a href="#results">🏆 Results</a><a href="#about">ⓘ About Betframe</a>
+  <div class="notice">Demo version: sample fixtures and tips only. No live odds, wagering, or payments.</div>
+</aside>
+<main>
+  <section class="hero">
+    <h1>Bet<span>frame</span></h1>
+    <h2>Football insights, smarter match analysis.</h2>
+    <p>Explore sample fixtures, form-based tips and match outcomes in one clean dashboard. Follow the game and make informed sports decisions.</p>
+    <div class="pills"><span class="pill">✓ Match fixtures</span><span class="pill">✓ Prediction ideas</span><span class="pill">✓ Mobile friendly</span></div>
+    <a class="btn" href="#fixtures" style="display:inline-block;text-decoration:none">Explore Matches →</a>
+  </section>
+  <div class="content-grid">
+    <section class="panel" id="fixtures">
+      <h2>⚽ Sample Football Fixtures</h2>
+      <div class="filters">
+        <input id="search" placeholder="Search teams or league…" oninput="renderMatches()">
+        <select id="league" onchange="renderMatches()"><option value="all">All leagues</option><option>Premier League</option><option>La Liga</option><option>Serie A</option><option>Bundesliga</option><option>Ligue 1</option></select>
+      </div>
+      <table><thead><tr><th>League</th><th>Home</th><th></th><th>Away</th><th>Kickoff</th></tr></thead><tbody id="matches"></tbody></table>
+    </section>
+    <section class="panel" id="predictions">
+      <h2>★ Prediction Ideas</h2>
+      <div id="tips"></div>
+    </section>
+  </div>
+  <div class="stats" id="results">
+    <div class="stat"><strong>5</strong><span>Sample fixtures</span></div><div class="stat"><strong>5</strong><span>Analysis notes</span></div><div class="stat"><strong>Demo</strong><span>Scores & data status</span></div>
+  </div>
+  <div class="notice" id="about"><b>Important:</b> This is a starter demo using illustrative match data, not live fixtures or guaranteed predictions. Predictions can be wrong. It does not accept bets, deposits, or withdrawals.</div>
+</main>
+</div>
+
+<section class="panel" id="account" style="max-width:620px;margin:24px auto;padding-bottom:18px">
+  <h2>👤 Create your Betframe Account</h2>
+  <form id="registerForm" style="padding:18px;display:grid;gap:12px">
+    <label>Full name<input required name="fullName" autocomplete="name" placeholder="Enter your full name" style="display:block;width:100%;margin-top:6px"></label>
+    <label>Username<input required name="username" autocomplete="username" placeholder="Choose a username" style="display:block;width:100%;margin-top:6px"></label>
+    <label>Email address<input required type="email" name="email" autocomplete="email" placeholder="Enter your email" style="display:block;width:100%;margin-top:6px"></label>
+    <label>Password<input required type="password" name="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" style="display:block;width:100%;margin-top:6px"></label>
+    <label>Confirm password<input required type="password" name="confirmPassword" autocomplete="new-password" minlength="8" placeholder="Enter password again" style="display:block;width:100%;margin-top:6px"></label>
+    <button class="btn" type="submit">Create Account</button>
+    <p id="registerMessage" aria-live="polite" style="font-size:13px;color:#e5e2b8;line-height:1.5"></p>
+  </form>
+</section>
+
+<footer>© 2026 Betframe • Predict Today, Understand the Game</footer>
+<script>
+const games=[
+ {league:"Premier League",home:"Man City",away:"Everton",time:"16:00",tip:"Home team has strong recent form"},
+ {league:"La Liga",home:"Real Madrid",away:"Sevilla",time:"17:15",tip:"Consider recent goals and team news"},
+ {league:"Serie A",home:"Inter Milan",away:"Napoli",time:"19:45",tip:"A close matchup; review both teams' form"},
+ {league:"Bundesliga",home:"Bayern Munich",away:"Dortmund",time:"19:45",tip:"High-profile match; check lineup updates"},
+ {league:"Ligue 1",home:"PSG",away:"Marseille",time:"20:00",tip:"Rivalry match; past results may not predict today"}
+];
+function renderMatches(){
+ const q=document.getElementById('search').value.toLowerCase(),l=document.getElementById('league').value;
+ const filtered=games.filter(g=>(l==='all'||g.league===l)&&(`${g.home} ${g.away} ${g.league}`).toLowerCase().includes(q));
+ document.getElementById('matches').innerHTML=filtered.map(g=>`<tr><td>${g.league}</td><td>${g.home}</td><td><strong>VS</strong></td><td>${g.away}</td><td>${g.time}</td></tr>`).join('')||'<tr><td colspan="5">No sample matches found.</td></tr>';
+}
+document.getElementById('tips').innerHTML=games.map(g=>`<div class="tip"><b>${g.home} vs ${g.away}</b><small>${g.league}</small>${g.tip}</div>`).join('');
+renderMatches();
+
+document.getElementById('registerForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const data = new FormData(this);
+  const password = data.get('password');
+  const confirmPassword = data.get('confirmPassword');
+  const message = document.getElementById('registerMessage');
+  if (password !== confirmPassword) {
+    message.textContent = 'Your passwords do not match. Please check and try again.';
+    return;
+  }
+  message.textContent = 'The form layout is ready, but real account creation is not connected yet. Do not enter a real password here. A secure server and database must be connected before registration can go live.';
+  this.reset();
+});
+
+</script>
+</body>
+</html>
